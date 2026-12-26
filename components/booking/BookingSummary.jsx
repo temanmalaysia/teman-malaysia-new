@@ -842,24 +842,18 @@ export default function BookingSummary({
       {/* Submission Error */}
       {submitFailed && (
         <div className="booking-summary__error" role="alert">
-          <h3>
-            {icons.warning}
-            We couldn&apos;t confirm your booking
-          </h3>
+          {icons.warning}
           <p>
-            Please don&apos;t pay a deposit yet. Your details are still here, so
-            you can check your connection and try again.
-          </p>
-          <p>
-            If it still doesn&apos;t work,{" "}
+            Sorry, something went wrong on our side and we couldn&apos;t confirm
+            your booking. Try again or{" "}
             <a
               href="https://wa.me/601156453964"
               target="_blank"
               rel="noopener noreferrer"
             >
-              WhatsApp us
+              contact us
             </a>{" "}
-            and we&apos;ll check whether we received it.
+            and we&apos;ll help.
           </p>
         </div>
       )}
