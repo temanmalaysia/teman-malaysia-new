@@ -390,6 +390,38 @@
   }
 
   // ===========================================
+  // SUBMISSION ERROR
+  // ===========================================
+
+  &__error {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-md;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    margin-bottom: $spacing-xl;
+
+    svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #b91c1c;
+    }
+
+    p {
+      color: $gray-800;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    a {
+      color: #b91c1c;
+      text-decoration: underline;
+    }
+  }
+
+  // ===========================================
   // ACTION BUTTONS
   // ===========================================
 
