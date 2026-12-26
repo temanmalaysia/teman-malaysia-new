@@ -73,6 +73,7 @@ export default function BookingSummary({
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [bookingRef, setBookingRef] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitFailed, setSubmitFailed] = useState(false);
 
   // Get config for current theme
   const config = bookingSummaryData[theme];
@@ -450,6 +451,7 @@ export default function BookingSummary({
     }
 
     setIsSubmitting(true);
+    setSubmitFailed(false);
 
     try {
       const hoursForSubmission = (() => {
@@ -705,6 +707,11 @@ export default function BookingSummary({
       let result = null;
       if (onSubmit) {
         result = await onSubmit(submissionData);
+        // submit() resolves with ok: false (it does not throw) when the
+        // request fails, so never show success or open payment without it.
+        if (!result?.ok) {
+          throw new Error("Booking was not confirmed by the server");
+        }
       }
 
       const refNumber =
@@ -713,7 +720,7 @@ export default function BookingSummary({
       setShowSuccessModal(true);
     } catch (error) {
       console.error("Submission error:", error);
-      alert("There was an error submitting your booking. Please try again.");
+      setSubmitFailed(true);
     } finally {
       setIsSubmitting(false);
     }
@@ -832,6 +839,31 @@ export default function BookingSummary({
         />
       </label>
 
+      {/* Submission Error */}
+      {submitFailed && (
+        <div className="booking-summary__error" role="alert">
+          <h3>
+            {icons.warning}
+            We couldn&apos;t confirm your booking
+          </h3>
+          <p>
+            Please don&apos;t pay a deposit yet. Your details are still here, so
+            you can check your connection and try again.
+          </p>
+          <p>
+            If it still doesn&apos;t work,{" "}
+            <a
+              href="https://wa.me/601156453964"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp us
+            </a>{" "}
+            and we&apos;ll check whether we received it.
+          </p>
+        </div>
+      )}
+
       {/* Action Buttons */}
       <div className="booking-summary__actions">
         <button type="button" className="btn btn--outline" onClick={onBack}>
@@ -851,8 +883,8 @@ export default function BookingSummary({
             </>
           ) : (
             <>
-              {icons["credit-card"]}
-              {config.submitButtonText}
+              {!submitFailed && icons["credit-card"]}
+              {submitFailed ? "Try Again" : config.submitButtonText}
             </>
           )}
         </button>
